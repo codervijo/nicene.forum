@@ -1,10 +1,10 @@
 ---
 project: nicene.forum
 prd_version: 1
-project_version: v0.A
+project_version: v1.A
 status: planned
 owner: Vijo
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # nicene.forum — PRD
@@ -36,15 +36,28 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | Version | Theme | Acceptance |
 |---|---|---|
 | v0 | scaffold | local builds, CF wrangler.jsonc + public/_headers in place, repo initialized |
-| v1 | <fill in: first real shipped capability> | <fill in: what users get> |
+| v1 | Launch: Inaugural Gathering + Join requests | Visitors see the inaugural gathering (Isaac John, Apologetics Canada) on home + Events and can request to join via `/join/`; admins are notified, review requests, and send invitations manually — all on Cloudflare's free tier (Pages Functions, D1, Turnstile, Access, Email Routing) |
 
 ## 5. Phases
 
 | Phase | Theme | Features | Status |
 |---|---|---|---|
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
-| **v1.A** | <fill in> | <fill in> | planned |
+| **v1.A** | decisions lock | Locked 2026-12-01 (Cloudflare free tier; supersedes the same-day Supabase choices — see § 6): `/join/` replaces the Contact-page form; storage = D1 via a Pages Function; spam = honeypot + Turnstile verified in the Function; admin auth = Cloudflare Access (email OTP) on `/admin/*` + `/api/admin/*`; admin notify = Function → `send_email` to the Email Routing-verified `hello@lamill.io`; invitations = admin page opens a prefilled `mailto:` in the admin's own mail client; inaugural gathering content hard-coded (no Supabase in v1) | ✅ |
+| **v1.B** | Inaugural Gathering | Event announcement card on homepage + Events page: "The Nicene Forum — Inaugural Gathering", guest speaker Isaac John (Apologetics Canada), supplied description, Online via Google Meet, Date & Time "To be announced". Homepage CTAs: **Request to Join** (primary) + **Attend Our First Gathering** (secondary), both → `/join/` with interest pre-identified. No invented credentials, dates, or endorsements | in progress — built 2026-12-01, not deployed |
+| **v1.C** | Join the Forum page | `/join/` form: full name, email, country/city, tradition/denomination (optional), area of interest (Apologetics, Theology, Church History, Campus Ministry, Other), "Why would you like to join?" (optional). Submit "Request to Join"; supplied confirmation message. `POST /api/join` Pages Function: validate, verify Turnstile, insert into D1 (`join_requests`, status `pending`); never publicly readable, never auto-approved. `/contact/` form removed → `/join/`; browser→Supabase insert (`src/lib/register.ts`) removed | in progress — built 2026-12-01, not deployed |
+| **v1.D** | admin notify | On each new request the Function emails `hello@lamill.io` (Email Routing `send_email` binding; verified destination only) | planned |
+| **v1.E** | admin review | `/admin/` behind Cloudflare Access: list requests, set status (pending / invited / declined), "Send invitation" opens a prefilled `mailto:` and records `invited_at` | planned |
 
 ## 6. Open questions
 
 - *(append-only log; mark answered with date but never delete)*
+- 2026-12-01 (v1.A) — Admin auth for the review interface: Supabase Auth magic link restricted to an admin allowlist? Answered 2026-12-01: recommended option chosen (see v1.A).
+- 2026-12-01 (v1.A) — Admin notification channel: Supabase Database Webhook → Edge Function → transactional email provider? Which provider / which admin address? Answered 2026-12-01: recommended option chosen (see v1.A).
+- 2026-12-01 (v1.A) — Spam protection: honeypot (exists) + Cloudflare Turnstile verified server-side in a Supabase Edge Function (then revoke direct anon INSERT)? Answered 2026-12-01: recommended option chosen (see v1.A).
+- 2026-12-01 (v1.A) — Schema: extend `public.registrations` (add tradition, source = join|gathering, status, invited_at) vs a new `join_requests` table. Answered 2026-12-01: recommended option chosen (see v1.A).
+- 2026-12-01 (v1.C) — Replacing the Contact form removes the general-enquiry path; add a `mailto:` once email routing is verified (CHECK_165)? Open.
+- 2026-12-01 (v1.A) — Backend switched from Supabase to Cloudflare free tier (operator: "why dont we use CF's free offerings?"). Supabase came only from the Lovable export (`genai/`); the four Supabase-based answers above are superseded by the v1.A row. Answered 2026-12-01.
+- 2026-12-01 (v1.C) — Operator-side Cloudflare setup needed before `/join/` works live: create the D1 database, Turnstile site + secret key, Pages bindings/secrets; `wrangler.jsonc` is Workers-shaped (`assets`, no `pages_build_output_dir`) — confirm how the live project is deployed before adding bindings. Open.
+- 2026-12-01 (v1.E) — Which email addresses does the Cloudflare Access policy allow for `/admin/`? Open.
+- 2026-12-01 (v1) — Supabase build-time content fetch (`src/lib/content.ts`, articles/events) is untouched by v1; migrate or drop later. Open.

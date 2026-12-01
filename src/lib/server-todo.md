@@ -12,15 +12,10 @@ Astro here is `output: 'static'`; nothing below runs at request time.
   `SUPABASE_PUBLISHABLE_KEY` in the build env, else empty-state copy renders.
   Decide: scheduled rebuild / deploy hook on content change, or client-side
   fetch island for events.
-- TODO: `genai/src/lib/forum.functions.ts#registerInterest` (createServerFn
-  POST) → replaced by browser-side Supabase REST insert in `src/lib/register.ts`
-  (anon INSERT already allowed by RLS in
-  `genai/drizzle/migrations/0000_*.sql`). Needs `PUBLIC_SUPABASE_URL` +
-  `PUBLIC_SUPABASE_PUBLISHABLE_KEY` at build; without them the form shows
-  "Registration service is unavailable". Server-side zod re-validation is
-  lost (RLS only checks `cardinality(interests) <= 8`) — consider a
-  Cloudflare Worker / Supabase Edge Function if stricter validation or
-  rate limiting is needed.
+- DONE (v1.C, 2026-12-01): `genai/src/lib/forum.functions.ts#registerInterest`
+  and its browser-side Supabase replacement are gone. `/join/` posts to the
+  `functions/api/join.ts` Pages Function (D1 + Turnstile); the Contact page
+  redirects to `/join/` (`astro.config.mjs` `redirects`).
 - TODO: `genai/src/integrations/supabase/*` (auth middleware, cron auth,
   service-role client, preview auth storage) — dropped; unused by any page.
 - TODO: `genai/src/lib/error-capture.ts`, `error-page.ts`,

@@ -3,6 +3,7 @@
 import { ArrowRight, Globe2 } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import JoinBand from "../components/JoinBand.astro";
+import GatheringCard from "../components/GatheringCard.astro";
 import {
   CategoryGrid,
   EventList,
@@ -87,11 +88,11 @@ const canonical = `${site}/`;
         <br class="hidden sm:block" /> the historic Christian faith.
       </p>
       <div class="hero-actions">
-        <a href="/contact/" class={buttonVariants({ variant: "gold", size: "lg" })}>
-          Join the Conversation <ArrowRight />
+        <a href="/join/" class={buttonVariants({ variant: "gold", size: "lg" })}>
+          Request to Join <ArrowRight />
         </a>
-        <a href="/apologetics/" class={buttonVariants({ variant: "heroOutline", size: "lg" })}>
-          Explore the Forum <ArrowRight />
+        <a href="/join/?interest=gathering" class={buttonVariants({ variant: "heroOutline", size: "lg" })}>
+          Attend Our First Gathering <ArrowRight />
         </a>
       </div>
       <p class="hero-footnote">
@@ -111,6 +112,11 @@ const canonical = `${site}/`;
       <span>Shared Nicene heritage</span>
     </div>
   </div>
+  <section class="section tinted-section gathering-section" id="inaugural-gathering">
+    <div class="container">
+      <GatheringCard />
+    </div>
+  </section>
   <section class="section">
     <div class="container mission-layout">
       <div>

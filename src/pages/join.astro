@@ -1,0 +1,45 @@
+---
+// v1.C — Join the Forum (replaces the Contact-page registration form).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { JoinForm } from "../components/join-form";
+import { inauguralGathering as g } from "../lib/gathering";
+// Turnstile site keys are public; set at build (see .env.example).
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+<BaseLayout
+  title="Join the Forum"
+  description="Request to join The Nicene Forum, an invitation-based, interdenominational Christian apologetics community for Indian Christians worldwide."
+>
+  <PageIntro eyebrow="An invitation-based community" title="Join the Forum.">
+    <p>
+      The Nicene Forum is beginning as an invitation-based community. Tell us a little about
+      yourself and we will be in touch.
+    </p>
+  </PageIntro>
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <h2>Request to join.</h2>
+        <p>
+          We welcome Christians from Catholic, Orthodox, Oriental Orthodox, Anglican, Protestant,
+          and evangelical traditions, without distinctions of caste, ethnicity, or ancestry.
+        </p>
+        <p>
+          Every request is reviewed personally. Membership is not automatic: we will contact you
+          with further details.
+        </p>
+        <p>
+          You can also use this form to request an invitation to
+          <a href="/events/">our Inaugural Gathering</a> with {g.speakerName} of {g.speakerAffiliation}.
+        </p>
+        <p class="eyebrow">
+          Independent. Interdenominational.
+          <br />
+          Rooted in the historic Christian faith.
+        </p>
+      </div>
+      <JoinForm client:load siteKey={siteKey} />
+    </div>
+  </section>
+</BaseLayout>

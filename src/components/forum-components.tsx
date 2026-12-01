@@ -91,11 +91,11 @@ export function EventList({ content }: { content: ForumContent }) {
         <p>
           {content.unavailable
             ? "The schedule is temporarily unavailable. Please check again shortly."
-            : "Our programme is taking shape. Join our mailing list to hear when discussions and events are announced."}
+            : "Our programme is taking shape. Request to join to hear when discussions and events are announced."}
         </p>
       </div>
       <Button asChild variant="outline">
-        <a href="/contact/">
+        <a href="/join/">
           Keep me informed <ArrowRight />
         </a>
       </Button>
@@ -130,7 +130,7 @@ export function ResourceList({ content, category }: { content: ForumContent; cat
           ? "Resources are temporarily unavailable. Please try again shortly."
           : "Articles, lectures, debates, and videos will be added as they are prepared and reviewed."}
       </p>
-      <a href="/contact/" className="text-link">
+      <a href="/join/" className="text-link">
         Contribute to the conversation <ArrowRight size={16} />
       </a>
     </div>

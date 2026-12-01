@@ -1,4 +1,3 @@
-import { z } from "zod";
 export const categories = [
   {
     slug: "christianity-and-hinduism",
@@ -67,14 +66,3 @@ export const categories = [
       "Responding carefully to the religious, ethical, and cultural questions of our time.",
   },
 ] as const;
-export const registrationSchema = z
-  .object({
-    name: z.string().trim().min(1, "Please enter your name.").max(100),
-    email: z.string().trim().email("Please enter a valid email address.").max(254),
-    country: z.string().trim().min(1, "Please enter your country.").max(100),
-    interests: z.array(z.string().max(100)).max(8),
-    message: z.string().trim().max(3000),
-    mailing_list: z.boolean(),
-    website: z.string().max(0, "Submission could not be accepted."),
-  })
-  .strict();

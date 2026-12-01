@@ -1012,3 +1012,114 @@ input[type="checkbox"] {
     animation: none !important;
   }
 }
+/* v1.B — inaugural gathering card */
+.gathering-card {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: var(--shadow-menu);
+  margin-bottom: 40px;
+}
+.gathering-main {
+  padding: 44px 48px;
+}
+.gathering-main h2,
+.gathering-main h3 {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 12px 0 20px;
+}
+.gathering-main p:not(.eyebrow) {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  max-width: 640px;
+  margin-bottom: 14px;
+}
+.gathering-main .gathering-speaker {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--foreground);
+  margin-bottom: 22px;
+}
+.gathering-speaker span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: 4px;
+}
+.gathering-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 44px 40px;
+  background: var(--secondary);
+  border-left: 1px solid var(--border);
+}
+.gathering-meta dl {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+}
+.gathering-meta dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.gathering-meta dt svg {
+  color: var(--gold);
+}
+.gathering-meta dd {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+.gathering-meta a {
+  align-self: start;
+}
+.join-context {
+  font-size: 14px;
+  padding: 14px 18px;
+  background: var(--accent);
+  border-left: 3px solid var(--gold);
+}
+.turnstile-slot:empty {
+  display: none;
+}
+.registration-form input[type="radio"] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+@media (max-width: 850px) {
+  .gathering-card {
+    grid-template-columns: 1fr;
+  }
+  .gathering-meta {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+@media (max-width: 600px) {
+  .gathering-main,
+  .gathering-meta {
+    padding: 28px 22px;
+  }
+  .gathering-main h2,
+  .gathering-main h3 {
+    font-size: 30px;
+  }
+}

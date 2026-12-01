@@ -47,7 +47,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
               </a>
             ))}
             <Button asChild size="sm" className="nav-join">
-              <a href="/contact/">
+              <a href="/join/">
                 Join the Forum <ArrowUpRight />
               </a>
             </Button>
@@ -72,7 +72,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
               {link.label}
             </a>
           ))}
-          <a href="/contact/" onClick={() => setOpen(false)}>
+          <a href="/join/" onClick={() => setOpen(false)}>
             Join the Forum <ArrowUpRight size={14} />
           </a>
         </nav>

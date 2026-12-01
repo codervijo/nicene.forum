@@ -15,5 +15,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap(), react()],
   output: 'static',
+  // v1.C — /join/ replaced the Contact page's form. Static output emits a
+  // meta-refresh + canonical page (public/_redirects is banned by CHECK_053).
+  redirects: { '/contact': '/join/' },
   vite: { plugins: [tailwindcss()] },
 });

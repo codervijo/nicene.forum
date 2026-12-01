@@ -1,0 +1,39 @@
+---
+// v1.B — inaugural gathering announcement (homepage + Events page).
+import { ArrowRight, CalendarDays, Video } from "lucide-react";
+import { buttonVariants } from "./ui/button";
+import { inauguralGathering as g } from "../lib/gathering";
+interface Props {
+  /** Heading level for the title: h2 on its own section, h3 inside a section. */
+  headingLevel?: "h2" | "h3";
+}
+const { headingLevel = "h2" } = Astro.props;
+const Heading = headingLevel;
+---
+<article class="gathering-card" aria-labelledby="inaugural-gathering-title">
+  <div class="gathering-main">
+    <p class="eyebrow">Our first gathering</p>
+    <Heading id="inaugural-gathering-title">{g.title}</Heading>
+    <p class="gathering-speaker">
+      <span>Guest speaker</span>
+      {g.speakerName}, {g.speakerAffiliation}
+    </p>
+    <p>{g.summary}</p>
+    <p>{g.details}</p>
+  </div>
+  <aside class="gathering-meta">
+    <dl>
+      <div>
+        <dt><Video size={16} strokeWidth={1.6} /> Format</dt>
+        <dd>{g.format}</dd>
+      </div>
+      <div>
+        <dt><CalendarDays size={16} strokeWidth={1.6} /> Date &amp; time</dt>
+        <dd>{g.when}</dd>
+      </div>
+    </dl>
+    <a href={g.cta.href} class={buttonVariants({ variant: "gold", size: "lg" })}>
+      {g.cta.label} <ArrowRight />
+    </a>
+  </aside>
+</article>
