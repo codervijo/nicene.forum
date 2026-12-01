@@ -1,20 +1,28 @@
 ---
-import Analytics from "../components/Analytics.astro";
-// src/pages/index.astro
+// src/pages/index.astro — ported from genai/src/routes/index.tsx
+import { ArrowRight, Globe2 } from "lucide-react";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import JoinBand from "../components/JoinBand.astro";
+import {
+  CategoryGrid,
+  EventList,
+  ResourceList,
+  opportunities,
+} from "../components/forum-components";
+import { buttonVariants } from "../components/ui/button";
+import { getContent } from "../lib/content";
+import ancientArcade from "../assets/ancient-arcade.jpg";
+
+const content = await getContent();
 const site = "https://nicene.forum";
-const title = "nicene.forum";
-const description = "<fill in: 1-2 sentence value prop for SEO description>";
-// Canonical MUST match the served URL incl. trailing slash (trailingSlash:
-// 'always' in astro.config.mjs). For a sub-page, derive it the same way:
-//   const canonical = `${site}/<route>/`;   // e.g. `${site}/about/`
-// A no-slash canonical 308-redirects and breaks indexing (CHECK_161).
+const title = "Ancient Faith. Contemporary Questions. | The Nicene Forum";
+const description =
+  "Exploring, understanding, and defending the historic Christian faith. An independent apologetics forum for Indian Christians worldwide.";
+// Canonical MUST match the served URL incl. trailing slash (CHECK_161).
 const canonical = `${site}/`;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<BaseLayout title="Ancient Faith. Contemporary Questions." description={description} ownHead>
+  <Fragment slot="head">
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -25,15 +33,13 @@ const canonical = `${site}/`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="nicene.forum" />
+    <meta property="og:site_name" content="The Nicene Forum" />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- JSON-LD structured data: Organization + WebSite (static; domain
-         is known at scaffold time. Update description by hand if needed.) -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,29 +47,180 @@ const canonical = `${site}/`;
     {
       "@type": "Organization",
       "@id": "https://nicene.forum/#organization",
-      "name": "nicene.forum",
-      "url": "https://nicene.forum/"
+      "name": "The Nicene Forum",
+      "url": "https://nicene.forum/",
+      "description": "An independent, interdenominational Christian apologetics initiative primarily serving Indian Christians worldwide.",
+      "slogan": "Ancient Faith. Contemporary Questions."
     },
     {
       "@type": "WebSite",
       "@id": "https://nicene.forum/#website",
       "url": "https://nicene.forum/",
-      "name": "nicene.forum",
+      "name": "The Nicene Forum",
       "publisher": { "@id": "https://nicene.forum/#organization" }
     }
   ]
 }
     </script>
-    <Analytics />
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Scaffolded via <code>portfolio new bootstrap</code>.</p>
-    </main>
-    <footer>
-      <p>nicene.forum</p>
-      <p><a href="mailto:hello@nicene.forum">hello@nicene.forum</a></p>
-    </footer>
-  </body>
-</html>
+  </Fragment>
+
+  <section class="home-hero">
+    <img
+      src={ancientArcade.src}
+      width={1920}
+      height={1024}
+      alt="Weathered stone columns and arches inspired by the architecture of the ancient Mediterranean"
+      class="hero-image"
+      fetchpriority="high"
+    />
+    <div class="container hero-content">
+      <p class="eyebrow hero-eyebrow">Rooted in Nicaea. Engaged with the world.</p>
+      <h1>The Nicene Forum</h1>
+      <p class="hero-tagline">Ancient Faith. Contemporary Questions.</p>
+      <p class="hero-description">
+        Exploring, understanding, and defending
+        <br class="hidden sm:block" /> the historic Christian faith.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact/" class={buttonVariants({ variant: "gold", size: "lg" })}>
+          Join the Conversation <ArrowRight />
+        </a>
+        <a href="/apologetics/" class={buttonVariants({ variant: "heroOutline", size: "lg" })}>
+          Explore the Forum <ArrowRight />
+        </a>
+      </div>
+      <p class="hero-footnote">
+        <Globe2 />
+        For Indian Christians. Across traditions. Around the world.
+      </p>
+    </div>
+  </section>
+  <div class="heritage-strip">
+    <div class="container">
+      <span>Historic Christian faith</span>
+      <span class="strip-dot"></span>
+      <span>Reasoned apologetics</span>
+      <span class="strip-dot"></span>
+      <span>Respectful dialogue</span>
+      <span class="strip-dot"></span>
+      <span>Shared Nicene heritage</span>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container mission-layout">
+      <div>
+        <p class="eyebrow">Faith seeking understanding</p>
+        <h2>
+          A historic faith.
+          <br />A thoughtful response.
+        </h2>
+      </div>
+      <div class="mission-copy">
+        <p>
+          The questions are contemporary. The faith has deep roots. The Nicene Forum equips Indian
+          Christians across traditions to understand, articulate, and defend the historic Christian
+          faith.
+        </p>
+        <p>
+          Through biblical scholarship, reasoned apologetics, and respectful dialogue, we make space
+          for serious questions—and thoughtful answers.
+        </p>
+        <a href="/about/" class="text-link">
+          Discover our mission <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section tinted-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore the questions</p>
+          <h2>Faith in conversation.</h2>
+        </div>
+        <a href="/apologetics/" class="text-link">
+          All apologetics topics <ArrowRight size={16} />
+        </a>
+      </div>
+      <CategoryGrid compact />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Gather. Listen. Engage.</p>
+          <h2>Upcoming conversations.</h2>
+        </div>
+        <a href="/events/" class="text-link">
+          Explore events <ArrowRight size={16} />
+        </a>
+      </div>
+      <EventList content={content} />
+    </div>
+  </section>
+  <section class="section tinted-section">
+    <div class="container heritage-section">
+      <img
+        src={ancientArcade.src}
+        width={1920}
+        height={1024}
+        alt="Architectural detail of ancient stone columns"
+        loading="lazy"
+        class="heritage-picture"
+      />
+      <div>
+        <p class="eyebrow">Ancient roots. Indian heritage.</p>
+        <h2>
+          Many traditions.
+          <br />A shared inheritance.
+        </h2>
+        <p>
+          The Nasrani Nicene Forum explores the historic Christian traditions of India: their rich
+          histories, distinctive voices, and shared connection to the wider Christian story.
+        </p>
+        <a href="/nasrani/" class="text-link">
+          Explore the Nasrani Nicene Forum <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Read. Reflect. Understand.</p>
+          <h2>From the resource library.</h2>
+        </div>
+        <a href="/apologetics/" class="text-link">
+          Explore resources <ArrowRight size={16} />
+        </a>
+      </div>
+      <ResourceList content={content} />
+    </div>
+  </section>
+  <section class="section tinted-section">
+    <div class="container">
+      <p class="eyebrow">An invitation to participate</p>
+      <h2 class="mt-4">The conversation is richer with you.</h2>
+      <div class="opportunity-grid">
+        {
+          opportunities.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div class="opportunity-item">
+                <Icon strokeWidth={1.4} />
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <a href="/community/" class="text-link">
+                  Get involved <ArrowRight size={15} />
+                </a>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+  <JoinBand />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+// Ported from genai/src/routes/apologetics.$category.tsx
+import { ArrowLeft } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import JoinBand from "../../components/JoinBand.astro";
+import { ResourceList } from "../../components/forum-components";
+import { categories } from "../../lib/forum";
+import { getContent } from "../../lib/content";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
+const content = await getContent();
+---
+<BaseLayout title={category.title} description={category.description}>
+  <PageIntro eyebrow="Apologetics resources" title={category.title}>
+    <p>{category.description}</p>
+  </PageIntro>
+  <section class="section">
+    <div class="container">
+      <a href="/apologetics/" class="text-link mb-8">
+        <ArrowLeft size={16} /> All apologetics topics
+      </a>
+      <ResourceList content={content} category={category.slug} />
+    </div>
+  </section>
+  <JoinBand />
+</BaseLayout>

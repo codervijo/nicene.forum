@@ -1,0 +1,38 @@
+---
+import { BrandMark } from "./brand";
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a href="/" class="brand">
+          <BrandMark />
+          <div class="brand-name">
+            The Nicene Forum
+            <span class="brand-subtitle">Ancient faith. Contemporary questions.</span>
+          </div>
+        </a>
+        <p class="footer-description">
+          An independent Christian apologetics initiative. Rooted in the historic faith. In
+          conversation with the world.
+        </p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <div>
+          <a href="/about/">About the Forum</a>
+          <a href="/apologetics/">Apologetics</a>
+          <a href="/nasrani/">Our Indian heritage</a>
+        </div>
+        <div>
+          <a href="/events/">Events & discussions</a>
+          <a href="/community/">Community</a>
+          <a href="/contact/">Contact & join</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getUTCFullYear()} The Nicene Forum. All rights reserved.</span>
+      <span>Independent. Interdenominational. Open to honest inquiry.</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+---
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "./ui/button";
+import { cn } from "../lib/utils";
+---
+<section class="join-band">
+  <div class="container join-inner">
+    <div>
+      <p class="eyebrow">A place for thoughtful conversation</p>
+      <h2>Bring your questions. Deepen your faith.</h2>
+      <p>Be part of a community rooted in ancient faith and open to honest inquiry.</p>
+    </div>
+    <a href="/contact/" class={cn(buttonVariants({ variant: "gold", size: "lg" }))}>
+      Join the Conversation <ArrowRight />
+    </a>
+  </div>
+</section>

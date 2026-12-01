@@ -1,20 +1,30 @@
 ---
-import Analytics from "../components/Analytics.astro";
 // src/pages/404.astro — served by Cloudflare for unknown paths
 // (wrangler.jsonc `not_found_handling: "404-page"`, CHECK_167).
+// Design ported from NotFoundComponent in genai/src/routes/__root.tsx.
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Page not found — nicene.forum</title>
-    <Analytics />
-  </head>
-  <body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem;">
-    <h1>Page not found</h1>
-    <p>There's no page at this address. It may have moved, or the link may be mistyped.</p>
-    <p><a href="/">Go to the nicene.forum homepage</a></p>
-  </body>
-</html>
+<BaseLayout
+  title="Page not found"
+  description="The page you're looking for doesn't exist or has been moved."
+  noindex
+  bare
+>
+  <div class="flex min-h-screen items-center justify-center bg-background px-4">
+    <div class="max-w-md text-center">
+      <h1 class="text-7xl font-bold text-foreground">404</h1>
+      <h2 class="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="mt-6">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Go home
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

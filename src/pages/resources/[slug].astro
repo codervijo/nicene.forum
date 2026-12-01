@@ -1,0 +1,43 @@
+---
+// Ported from genai/src/routes/resources.$slug.tsx — one page per published
+// article fetched at build time (src/lib/content.ts).
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import { buttonVariants } from "../../components/ui/button";
+import { cn } from "../../lib/utils";
+import { getContent, type Article } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const { articles } = await getContent();
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props as { article: Article };
+---
+<BaseLayout title={article.title} description={article.excerpt}>
+  <PageIntro eyebrow={article.format} title={article.title}>
+    <p>{article.excerpt}</p>
+  </PageIntro>
+  <section class="section">
+    <div class="container">
+      <div class="article-body">
+        <a href="/apologetics/" class="text-link mb-8">
+          <ArrowLeft size={16} /> Back to resources
+        </a>
+        <p>{article.body}</p>
+        {
+          article.external_url?.startsWith("https://") && (
+            <a
+              href={article.external_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={cn(buttonVariants({ variant: "outline" }), "mt-8")}
+            >
+              Open {article.format.toLowerCase()} <ArrowUpRight />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

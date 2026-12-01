@@ -1,0 +1,52 @@
+---
+// Ported from genai/src/routes/events.tsx
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import JoinBand from "../components/JoinBand.astro";
+import { EventList, eventFormats } from "../components/forum-components";
+import { getContent } from "../lib/content";
+const content = await getContent();
+---
+<BaseLayout
+  title="Events & Discussions"
+  description="Join online discussions, guest lectures, apologetics workshops, reading groups, and conferences with The Nicene Forum."
+>
+  <PageIntro eyebrow="Gather. Listen. Engage." title="A meeting place for faith and ideas.">
+    <p>
+      Thoughtful discussions, shared reading, and scholarly engagement. A place to ask questions and
+      learn from one another.
+    </p>
+  </PageIntro>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Our programme</p>
+          <h2>Upcoming events.</h2>
+        </div>
+      </div>
+      <EventList content={content} />
+    </div>
+  </section>
+  <section class="section tinted-section">
+    <div class="container">
+      <p class="eyebrow">Ways to gather</p>
+      <h2 class="mt-4">Room for different conversations.</h2>
+      <div class="format-grid">
+        {
+          eventFormats.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div>
+                <Icon strokeWidth={1.4} />
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+  <JoinBand />
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+// Shared chrome ported from genai/src/routes/__root.tsx + site-shell.tsx.
+import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SiteHeader } from "../components/site-header";
+
+interface Props {
+  /** Page title without the " | The Nicene Forum" suffix. */
+  title: string;
+  description: string;
+  /** Set when the page supplies its own SEO tags via <Fragment slot="head">. */
+  ownHead?: boolean;
+  noindex?: boolean;
+  /** Render without header/footer (404). */
+  bare?: boolean;
+}
+const { title, description, ownHead = false, noindex = false, bare = false } = Astro.props;
+const site = "https://nicene.forum";
+const fullTitle = `${title} | The Nicene Forum`;
+// Canonical MUST match the served URL incl. trailing slash (CHECK_161).
+const canonical = new URL(Astro.url.pathname, site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="The Nicene Forum" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      !ownHead && (
+        <>
+          <title>{fullTitle}</title>
+          <meta name="description" content={description} />
+          {!noindex && <link rel="canonical" href={canonical} />}
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={fullTitle} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:site_name" content="The Nicene Forum" />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <slot name="head" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    />
+    <Analytics />
+  </head>
+  <body>
+    {
+      bare ? (
+        <slot />
+      ) : (
+        <>
+          <SiteHeader client:load pathname={Astro.url.pathname} />
+          <main id="main">
+            <slot />
+          </main>
+          <SiteFooter />
+        </>
+      )
+    }
+  </body>
+</html>

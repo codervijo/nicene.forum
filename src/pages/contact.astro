@@ -1,0 +1,38 @@
+---
+// Ported from genai/src/routes/contact.tsx
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { RegistrationForm } from "../components/registration-form";
+---
+<BaseLayout
+  title="Contact & Join"
+  description="Join the conversation, register your interest, contact The Nicene Forum, or opt in to news about upcoming discussions and resources."
+>
+  <PageIntro eyebrow="An open invitation" title="Join the conversation.">
+    <p>
+      A question, an idea, or an interest in participating—there is a place for you at The Nicene
+      Forum.
+    </p>
+  </PageIntro>
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <h2>Let’s begin with a conversation.</h2>
+        <p>
+          Register your interest in resources, events, reading groups, or contributing to the Forum.
+          You can also use this form to send a question or enquiry.
+        </p>
+        <p>
+          We welcome Indian Christians around the world and thoughtful engagement from people of all
+          backgrounds.
+        </p>
+        <p class="eyebrow">
+          Independent. Interdenominational.
+          <br />
+          Rooted in the historic Christian faith.
+        </p>
+      </div>
+      <RegistrationForm client:load />
+    </div>
+  </section>
+</BaseLayout>

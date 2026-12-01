@@ -1,0 +1,24 @@
+---
+// Ported from genai/src/routes/apologetics.index.tsx
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import JoinBand from "../../components/JoinBand.astro";
+import { CategoryGrid } from "../../components/forum-components";
+---
+<BaseLayout
+  title="Apologetics"
+  description="Explore Christianity in dialogue with Hinduism, Islam, atheism, philosophy, Scripture, and the history of the early Church."
+>
+  <PageIntro eyebrow="The pursuit of understanding" title="Serious questions. Reasoned engagement.">
+    <p>
+      Exploring the foundations of Christian faith and engaging other worldviews with intellectual
+      honesty, careful scholarship, and respect.
+    </p>
+  </PageIntro>
+  <section class="section">
+    <div class="container">
+      <CategoryGrid />
+    </div>
+  </section>
+  <JoinBand />
+</BaseLayout>
