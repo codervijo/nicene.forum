@@ -6,6 +6,6 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     // genai/ holds the pre-port tanstack-start source (reference only)
-    exclude: ['**/node_modules/**', 'dist/**', 'genai/**', '.claude/**'],
+    exclude: ['**/node_modules/**', 'dist/**', '**/genai/**', '.claude/**', '.pnpm-store/**'],
   },
 });
