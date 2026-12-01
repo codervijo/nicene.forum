@@ -1254,3 +1254,94 @@ input[type="checkbox"] {
   gap: 8px;
   margin-top: 16px;
 }
+
+/* /nasrani/ */
+.nasrani-churches {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 28px;
+}
+.nasrani-churches li {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.nasrani-churches strong {
+  display: block;
+  color: var(--foreground);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.nasrani-lede {
+  max-width: 750px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-top: 18px;
+}
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 35px 0 10px;
+}
+.usage-item {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.usage-language {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.usage-item h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.usage-item p:last-child {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.faq-list {
+  display: grid;
+  gap: 0;
+}
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.faq-item summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+}
+.faq-item p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.nasrani-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin-top: 45px;
+}
+@media (max-width: 1024px) {
+  .usage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .usage-grid,
+  .nasrani-churches {
+    grid-template-columns: 1fr;
+  }
+}

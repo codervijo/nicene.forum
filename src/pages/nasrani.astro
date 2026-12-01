@@ -1,50 +1,155 @@
 ---
-// Ported from genai/src/routes/nasrani.tsx
+// Ported from genai/src/routes/nasrani.tsx; expanded with meaning, history and worldwide usage.
+import { ArrowRight } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import JoinBand from "../components/JoinBand.astro";
+import { nasraniAroundTheWorld, nasraniChurches, nasraniFaq } from "../lib/nasrani";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: nasraniFaq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 ---
 <BaseLayout
-  title="Nasrani Nicene Forum"
-  description="Explore the historic Christian traditions of India, their shared heritage, and their distinctive theological and cultural voices."
+  title="Nasrani Meaning: Saint Thomas Christians of Kerala"
+  description="What Nasrani means, who the Nasrani (Saint Thomas) Christians of Kerala are, and how the word for Christian is used in Arabic, Malay, Hebrew and beyond."
 >
-  <PageIntro eyebrow="Ancient roots. Indian heritage." title="Nasrani Nicene Forum">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+  <PageIntro eyebrow="Nasrani Nicene Forum" title="Nasrani: followers of the Nazarene, from Kerala to the world">
     <p>
-      Exploring India’s historic Christian traditions in conversation with the faith of the ancient
-      Church.
+      <strong>Nasrani</strong> means a Christian: someone who follows Jesus of Nazareth, “the
+      Nazarene.” In Kerala it is the historic name of the Saint Thomas Christians, also called Syrian
+      Christians or Malankara Nasranis. The same word is used for Christians in Arabic, Malay,
+      Indonesian and, as Notzri, in Hebrew.
     </p>
   </PageIntro>
+
   <section class="section">
     <div class="container prose-layout">
-      <h2>A rich and living inheritance.</h2>
+      <h2>Where the word comes from.</h2>
       <div class="prose">
         <p>
-          The Christian story in India brings together ancient traditions, diverse liturgies,
-          theological scholarship, and communities shaped by many centuries of life and faith.
+          Jesus grew up in Nazareth, a small village in Galilee, and the Gospels call him “the
+          Nazarene” (Matthew 2:23). Before his followers were widely called Christians, outsiders
+          named them after his hometown. In Acts 24:5 the apostle Paul is accused before the Roman
+          governor of being “a ringleader of the sect of the Nazarenes.”
         </p>
         <p>
-          The Nasrani Nicene Forum offers space to explore Syro-Malabar, Syro-Malankara, Jacobite,
-          Orthodox, Mar Thoma, and other Indian Christian communities. We seek to understand their
-          histories on their own terms while considering their shared place in the wider Christian
-          story.
+          The name passed into Syriac as <em>Nasraya</em> and into Arabic as <em>Naṣrānī</em>. Syriac
+          was the language of worship of the churches of the East, and it was through that liturgical
+          tradition that the word reached the Malabar coast. Malayalam-speaking Christians have
+          called themselves Nasrani ever since.
         </p>
         <p>
-          Our interest is historical, theological, and apologetic—not a claim of superiority based on
-          ancestry. Shared heritage does not erase real differences in doctrine, worship, or church
-          life.
+          The word is not a denomination. A Syro-Malabar Catholic, a Malankara Orthodox believer and
+          a Mar Thoma member can all call themselves Nasrani, because the name describes a shared
+          origin rather than a single church.
         </p>
       </div>
     </div>
   </section>
+
   <section class="section tinted-section">
+    <div class="container prose-layout">
+      <h2>The Saint Thomas Christians of Kerala.</h2>
+      <div class="prose">
+        <p>
+          The community’s tradition holds that the Apostle Thomas landed near Kodungallur (ancient
+          Muziris) in AD 52, founded churches along the coast, and was martyred near Mylapore in
+          present-day Chennai. Early Christian writers already linked Thomas with India. By the
+          ninth century, copper-plate grants such as the Tharisapalli plates of Kollam show an
+          established Christian community with recognised rights in Kerala society.
+        </p>
+        <p>
+          For most of their history the Nasranis looked to bishops of the Church of the East and
+          worshipped in Syriac, while living in a thoroughly Indian culture of dress, architecture,
+          music and custom. Portuguese efforts to bring them under Latin practice culminated in the
+          Synod of Diamper (1599). Resistance to that control led to the Coonan Cross Oath at
+          Mattancherry in 1653, and the divisions that followed shaped the churches we know today.
+        </p>
+        <p>
+          Today the Nasrani family includes Catholic, Oriental Orthodox, reformed and evangelical
+          churches. Migration has carried them to the Gulf, Europe, North America and Australia,
+          where many young Nasranis grow up far from Kerala and meet questions about their faith that
+          their grandparents never faced.
+        </p>
+        <ul class="nasrani-churches">
+          {
+            nasraniChurches.map((church) => (
+              <li>
+                <strong>{church.name}</strong>
+                <span>{church.note}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
-      <p class="eyebrow">An inclusive conversation</p>
-      <h2 class="mt-4">Heritage without hierarchy.</h2>
+      <p class="eyebrow">One word, many languages</p>
+      <h2 class="mt-4">Nasrani around the world.</h2>
+      <p class="nasrani-lede">
+        Searches for “nasrani” come from Kerala, the Middle East, Malaysia and Indonesia, and they
+        often mean slightly different things. This is how the word is used in each language.
+      </p>
+      <div class="usage-grid">
+        {
+          nasraniAroundTheWorld.map((item) => (
+            <div class="usage-item">
+              <p class="usage-language">{item.language}</p>
+              <h3>{item.form}</h3>
+              <p>{item.meaning}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="nasrani-lede">
+        The word has also been used as a badge. In 2014, when militants in Mosul marked Christian
+        homes with the Arabic letter ن (nun, for Nasara), Christians around the world took up the
+        letter as a sign of solidarity with the persecuted church.
+      </p>
+    </div>
+  </section>
+
+  <section class="section tinted-section">
+    <div class="container prose-layout">
+      <h2>Why a Nasrani Nicene Forum?</h2>
+      <div class="prose">
+        <p>
+          <em>Nasrani</em> names who we are: followers of the Nazarene, with roots in one of the
+          oldest Christian communities outside the Roman world. <em>Nicene</em> names what we hold
+          in common: the Creed of Nicaea (325), completed at Constantinople (381), which every Nasrani
+          church confesses.
+        </p>
+        <p>
+          The Forum offers space to study Syro-Malabar, Syro-Malankara, Malankara Orthodox,
+          Jacobite, Mar Thoma and other Indian Christian traditions on their own terms. Our interest
+          is historical, theological and apologetic: answering the questions young Indian Christians
+          are actually asked about the Bible, about Thomas, and about how their faith relates to
+          Hinduism and Islam.
+        </p>
+        <p>
+          This is not a claim of superiority based on ancestry. Shared heritage does not erase real
+          differences in doctrine, worship or church life, and it does not make any Christian more
+          Christian than another.
+        </p>
+      </div>
+    </div>
+    <div class="container">
       <div class="values-grid">
         <div class="value-item">
           <h3>Careful history</h3>
           <p>
-            Distinguishing historical evidence, inherited tradition, and open questions through
+            Distinguishing historical evidence, inherited tradition and open questions through
             responsible scholarship.
           </p>
         </div>
@@ -62,6 +167,38 @@ import JoinBand from "../components/JoinBand.astro";
             participate.
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose-layout">
+      <h2>Questions people ask.</h2>
+      <div class="faq-list">
+        {
+          nasraniFaq.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+    <div class="container">
+      <div class="nasrani-related">
+        <a href="/apologetics/early-church-and-christian-history/" class="text-link">
+          Early church and Christian history <ArrowRight size={16} />
+        </a>
+        <a href="/apologetics/christianity-and-islam/" class="text-link">
+          Christianity and Islam <ArrowRight size={16} />
+        </a>
+        <a href="/apologetics/christianity-and-hinduism/" class="text-link">
+          Christianity and Hinduism <ArrowRight size={16} />
+        </a>
+        <a href="/about/" class="text-link">
+          About The Nicene Forum <ArrowRight size={16} />
+        </a>
       </div>
     </div>
   </section>
