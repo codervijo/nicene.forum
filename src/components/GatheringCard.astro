@@ -1,8 +1,8 @@
 ---
 // v1.B — inaugural gathering announcement (homepage + Events page).
-import { ArrowRight, CalendarDays, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, CalendarPlus, Video } from "lucide-react";
 import { buttonVariants } from "./ui/button";
-import { inauguralGathering as g } from "../lib/gathering";
+import { inauguralGathering as g, googleCalendarUrl } from "../lib/gathering";
 interface Props {
   /** Heading level for the title: h2 on its own section, h3 inside a section. */
   headingLevel?: "h2" | "h3";
@@ -10,13 +10,16 @@ interface Props {
 const { headingLevel = "h2" } = Astro.props;
 const Heading = headingLevel;
 ---
-<article class="gathering-card" aria-labelledby="inaugural-gathering-title">
+<article class="gathering-card" id="inaugural-gathering" aria-labelledby="inaugural-gathering-title">
   <div class="gathering-main">
     <p class="eyebrow">Our first gathering</p>
     <Heading id="inaugural-gathering-title">{g.title}</Heading>
     <p class="gathering-speaker">
       <span>Guest speaker</span>
-      {g.speakerName}, {g.speakerAffiliation}
+      {g.speakerName},{" "}
+      <a href={g.speakerAffiliationUrl} target="_blank" rel="noopener noreferrer">
+        {g.speakerAffiliation}
+      </a>
     </p>
     <p>{g.summary}</p>
     <p>{g.details}</p>
@@ -35,8 +38,16 @@ const Heading = headingLevel;
         </dd>
       </div>
     </dl>
-    <a href={g.cta.href} class={buttonVariants({ variant: "gold", size: "lg" })}>
-      {g.cta.label} <ArrowRight />
-    </a>
+    <div class="gathering-actions">
+      <a href={g.cta.href} class={buttonVariants({ variant: "gold", size: "lg" })}>
+        {g.cta.label} <ArrowRight />
+      </a>
+      <p class="gathering-calendar">
+        <CalendarPlus size={15} strokeWidth={1.6} /> Add to calendar:
+        <a href={googleCalendarUrl} target="_blank" rel="noopener noreferrer">Google <ArrowUpRight size={12} /></a>
+        <span aria-hidden="true">·</span>
+        <a href="/events/inaugural-gathering.ics" download>Apple / Outlook (.ics)</a>
+      </p>
+    </div>
   </aside>
 </article>

@@ -154,17 +154,39 @@ export const opportunities = [
   },
 ];
 export const eventFormats = [
-  { icon: Video, title: "Online discussions", text: "Thoughtful conversations on Google Meet." },
+  {
+    icon: Video,
+    title: "Online discussions",
+    text: "Thoughtful conversations on Google Meet.",
+    href: "#inaugural-gathering",
+    linkLabel: "Our first gathering",
+  },
   {
     icon: MessageCircle,
     title: "Guest lectures",
     text: "Focused engagement with Christian scholarship.",
+    href: "/apologetics/",
+    linkLabel: "Explore the topics",
   },
   {
     icon: BookOpen,
     title: "Reading groups",
     text: "Important texts, read and discussed together.",
+    href: "/community/",
+    linkLabel: "Express interest",
   },
-  { icon: Users, title: "Workshops", text: "Developing the practice of reasoned apologetics." },
-  { icon: Globe2, title: "Conferences", text: "Making room for wider intellectual exchange." },
+  {
+    icon: Users,
+    title: "Workshops",
+    text: "Developing the practice of reasoned apologetics.",
+    href: "/apologetics/",
+    linkLabel: "Start with the questions",
+  },
+  {
+    icon: Globe2,
+    title: "Conferences",
+    text: "Making room for wider intellectual exchange.",
+    href: "/join/",
+    linkLabel: "Request to join",
+  },
 ];

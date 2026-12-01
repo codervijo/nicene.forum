@@ -6,12 +6,31 @@ import JoinBand from "../components/JoinBand.astro";
 import GatheringCard from "../components/GatheringCard.astro";
 import { EventList, eventFormats } from "../components/forum-components";
 import { getContent } from "../lib/content";
+import { ArrowRight } from "lucide-react";
+import { inauguralGathering as g, gatheringLocationText } from "../lib/gathering";
+// schema.org Event — public details only (no Meet link, no invented facts).
+const eventLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: g.title,
+  description: g.summary,
+  startDate: g.startsAt,
+  endDate: g.endsAt,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+  location: { "@type": "VirtualLocation", url: "https://nicene.forum/events/", name: gatheringLocationText },
+  organizer: { "@type": "Organization", name: "The Nicene Forum", url: "https://nicene.forum/" },
+  performer: { "@type": "Person", name: g.speakerName, affiliation: { "@type": "Organization", name: g.speakerAffiliation, url: g.speakerAffiliationUrl } },
+  url: "https://nicene.forum/events/",
+  image: "https://nicene.forum/og-image.jpg",
+};
 const content = await getContent();
 ---
 <BaseLayout
   title="Events & Discussions"
   description="Join online discussions, guest lectures, apologetics workshops, reading groups, and conferences with The Nicene Forum, for Indian Christians worldwide."
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(eventLd)} />
   <PageIntro eyebrow="Gather. Listen. Engage." title="A meeting place for faith and ideas.">
     <p>
       Thoughtful discussions, shared reading, and scholarly engagement. A place to ask questions and
@@ -43,6 +62,9 @@ const content = await getContent();
                 <Icon strokeWidth={1.4} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                <a href={item.href} class="text-link">
+                  {item.linkLabel} <ArrowRight size={14} />
+                </a>
               </div>
             );
           })

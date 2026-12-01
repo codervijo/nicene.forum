@@ -31,3 +31,6 @@ build/
 
 # Session-bridging notes (never committed)
 docs/handoff.md
+
+# Claude Code agent worktrees
+.claude/worktrees/

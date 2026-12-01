@@ -1095,6 +1095,38 @@ input[type="checkbox"] {
 .gathering-meta a {
   align-self: start;
 }
+.gathering-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gathering-calendar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.gathering-calendar svg {
+  color: var(--gold);
+}
+.gathering-calendar a,
+.gathering-speaker a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.gathering-calendar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.format-grid .text-link {
+  margin-top: 14px;
+  font-size: 12px;
+}
 .join-context {
   font-size: 14px;
   padding: 14px 18px;
