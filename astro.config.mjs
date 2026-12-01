@@ -13,7 +13,8 @@ export default defineConfig({
   // back "URL is unknown to Google". Make it explicit so every page's
   // canonical matches its served URL. Enforced by CHECK_161.
   trailingSlash: 'always',
-  integrations: [sitemap(), react()],
+  // v1.E — /admin/ is private (Cloudflare Access): keep it out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/admin/') }), react()],
   output: 'static',
   // v1.C — /join/ replaced the Contact page's form. Static output emits a
   // meta-refresh + canonical page (public/_redirects is banned by CHECK_053).

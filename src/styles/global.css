@@ -1162,3 +1162,95 @@ input[type="checkbox"] {
     font-size: 30px;
   }
 }
+
+/* v1.E — admin */
+.admin-title {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.admin-note {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-bottom: 24px;
+}
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.admin-count {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+}
+.admin-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.admin-card-head h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+}
+.admin-status {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+}
+.admin-status-invited {
+  background: var(--accent);
+  border-left: 3px solid var(--gold);
+}
+.admin-status-declined {
+  color: var(--destructive);
+}
+.admin-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 20px;
+  margin: 14px 0 0;
+}
+.admin-fields dt {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.admin-fields dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.admin-message {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  background: var(--secondary);
+  border-left: 3px solid var(--gold);
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}

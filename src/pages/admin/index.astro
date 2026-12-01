@@ -1,0 +1,24 @@
+---
+// v1.E — admin review of Join the Forum requests. Guarded by Cloudflare
+// Access (nicene.forum/admin*); the /api/admin/* Functions verify the Access
+// JWT themselves. noindex, excluded from the sitemap, disallowed in robots.txt.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { AdminRequests } from "../../components/admin-requests";
+---
+<BaseLayout
+  title="Admin — Requests"
+  description="Private admin page for reviewing requests to join The Nicene Forum and invitations to its gatherings. Not for public use."
+  noindex
+>
+  <section class="section admin-section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="admin-title">Join requests</h1>
+      <p class="admin-note">
+        "Send invitation" opens a prefilled email in your mail client and marks the request
+        invited. Replace the Google Meet placeholder line before sending.
+      </p>
+      <AdminRequests client:only="react" />
+    </div>
+  </section>
+</BaseLayout>
