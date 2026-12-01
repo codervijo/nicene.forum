@@ -1,0 +1,15 @@
+CREATE TABLE public.registrations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100), email text NOT NULL CHECK (char_length(email) <= 254 AND email ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'), country text NOT NULL CHECK (char_length(country) BETWEEN 1 AND 100), interests text[] NOT NULL DEFAULT '{}', message text NOT NULL DEFAULT '' CHECK (char_length(message) <= 3000), mailing_list boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT INSERT ON public.registrations TO anon, authenticated;
+GRANT ALL ON public.registrations TO service_role;
+ALTER TABLE public.registrations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Visitors can register interest" ON public.registrations FOR INSERT TO anon, authenticated WITH CHECK (cardinality(interests) <= 8);
+CREATE TABLE public.articles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, title text NOT NULL, category text NOT NULL, excerpt text NOT NULL DEFAULT '', body text NOT NULL DEFAULT '', format text NOT NULL DEFAULT 'Article', external_url text, published boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.articles TO anon, authenticated;
+GRANT ALL ON public.articles TO service_role;
+ALTER TABLE public.articles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Published articles are public" ON public.articles FOR SELECT TO anon, authenticated USING (published);
+CREATE TABLE public.events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL, description text NOT NULL DEFAULT '', format text NOT NULL DEFAULT 'Discussion', starts_at timestamptz NOT NULL, speaker_name text, speaker_bio text, registration_url text, location text NOT NULL DEFAULT 'Online', published boolean NOT NULL DEFAULT false);
+GRANT SELECT ON public.events TO anon, authenticated;
+GRANT ALL ON public.events TO service_role;
+ALTER TABLE public.events ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Published events are public" ON public.events FOR SELECT TO anon, authenticated USING (published);

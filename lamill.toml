@@ -1,0 +1,60 @@
+# lamill.toml — per-site config consumed by lamill (portfolio/ops) and rankmill (content/audits).
+# [content] = stable identity, authored by hand. [todo] = volatile work state.
+# rankmill output lives in sites/<domain>/rankmill-output/, not here.
+
+schema = "lamill-toml-v1"
+
+[deploy]
+platform = "cf-pages"
+production_branch = "main"
+custom_domains = [
+    "nicene.forum",
+]
+
+[index]
+indexnow_key = "074158e303d6eef4d91896bcad5349da"
+indexnow_enabled = true
+
+[stack]
+framework = "astro"
+
+[analytics]
+ga4_id = "G-HK2GB9ZKY4"
+
+# Tracked todos for nicene.forum. status: "done" | "open".
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Check SEO: GSC indexation + coverage (revisit ~2026-12-14)"
+
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Verify GA4 is receiving data (check Realtime after first traffic)"
+
+[[todo]]
+status = "open"
+priority = "low"
+task = "Confirm GSC verification + sitemap submitted (re-run deploy if it timed out)"
+
+[content]
+# Declarative content identity for this site.
+# Authored by the human; consumed by rankmill to generate drafts and run audits.
+# Leave fields empty until you have a deliberate answer. Empty is better than wrong.
+site_type = "blog"
+primary_keyword = "Christian apologetics"
+secondary_keywords = [
+    "biblical reliability",
+    "historical Jesus",
+    "Resurrection",
+    "early Christianity",
+    "Nicene Creed",
+    "Christianity and Hinduism",
+    "Christianity and Islam",
+    "atheism",
+]
+icp = "An intellectually curious Indian Christian, aged 18–55, seeking credible answers to challenging questions about Christianity. This includes university students, young professionals, clergy, seminarians, educators, and lay Christians from Syro-Malabar, Syro-Malankara, Orthodox, Jacobite, Mar Thoma, CSI, CNI, Anglican, Catholic, and Protestant traditions. They value historic Christian orthodoxy, rigorous scholarship, and respectful interdenominational dialogue."
+urgency_trigger = "Join the inaugural Google Meet with Isaac John and become a founding community member"
+penalty = "Miss the chance to get credible, scholarly answers and an interdenominational community—leaving doubts unaddressed and increasing risk of misinformation"
+tone = "scholarly, accessible, respectful, non-denominational"
+law = ""                  # statute or regulation if applicable, else empty

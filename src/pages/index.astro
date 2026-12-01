@@ -1,0 +1,69 @@
+---
+import Analytics from "../components/Analytics.astro";
+// src/pages/index.astro
+const site = "https://nicene.forum";
+const title = "nicene.forum";
+const description = "<fill in: 1-2 sentence value prop for SEO description>";
+// Canonical MUST match the served URL incl. trailing slash (trailingSlash:
+// 'always' in astro.config.mjs). For a sub-page, derive it the same way:
+//   const canonical = `${site}/<route>/`;   // e.g. `${site}/about/`
+// A no-slash canonical 308-redirects and breaks indexing (CHECK_161).
+const canonical = `${site}/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="nicene.forum" />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- JSON-LD structured data: Organization + WebSite (static; domain
+         is known at scaffold time. Update description by hand if needed.) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nicene.forum/#organization",
+      "name": "nicene.forum",
+      "url": "https://nicene.forum/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nicene.forum/#website",
+      "url": "https://nicene.forum/",
+      "name": "nicene.forum",
+      "publisher": { "@id": "https://nicene.forum/#organization" }
+    }
+  ]
+}
+    </script>
+    <Analytics />
+  </head>
+  <body>
+    <main>
+      <h1>{title}</h1>
+      <p>Scaffolded via <code>portfolio new bootstrap</code>.</p>
+    </main>
+    <footer>
+      <p>nicene.forum</p>
+      <p><a href="mailto:hello@nicene.forum">hello@nicene.forum</a></p>
+    </footer>
+  </body>
+</html>
