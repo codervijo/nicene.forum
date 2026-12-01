@@ -10,6 +10,8 @@ export interface D1Like {
 export interface JoinEnv {
   DB?: D1Like;
   TURNSTILE_SECRET_KEY?: string;
+  /** v1.D — Pages service binding → Worker `nicene-forum-notify` (workers/notify/). */
+  NOTIFY?: { fetch(input: Request | string, init?: RequestInit): Promise<Response> };
 }
 
 const MAX_BODY_BYTES = 16_384;
@@ -46,6 +48,7 @@ export async function handleJoin(
   request: Request,
   env: JoinEnv,
   fetchImpl: typeof fetch = fetch,
+  waitUntil?: (p: Promise<unknown>) => void,
 ): Promise<Response> {
   if (!env.DB || !env.TURNSTILE_SECRET_KEY) {
     return json(503, { error: "Requests are temporarily unavailable. Please try again later." });
@@ -77,15 +80,36 @@ export async function handleJoin(
   }
 
   const r = parsed.data;
+  const id = crypto.randomUUID();
   try {
     await env.DB.prepare(
       `INSERT INTO join_requests (id, name, email, location, tradition, area, message, source)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-      .bind(crypto.randomUUID(), r.name, r.email, r.location, r.tradition, r.area, r.message, r.source)
+      .bind(id, r.name, r.email, r.location, r.tradition, r.area, r.message, r.source)
       .run();
   } catch {
     return json(500, { error: "Your request could not be saved. Please try again shortly." });
   }
+  if (env.NOTIFY) {
+    const { website: _honeypot, ...stored } = r;
+    const p = notifyAdmin(env.NOTIFY, { id, ...stored });
+    if (waitUntil) waitUntil(p);
+    else await p;
+  }
   return json(200, { ok: true });
+}
+
+/** v1.D — best-effort admin email via the notify Worker; never throws. */
+async function notifyAdmin(notify: NonNullable<JoinEnv["NOTIFY"]>, payload: Record<string, string>) {
+  try {
+    const res = await notify.fetch("https://notify/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) console.error(`notify: worker responded ${res.status}`);
+  } catch (e) {
+    console.error("notify: request failed", e);
+  }
 }

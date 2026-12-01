@@ -1,0 +1,12 @@
+// v1.D — admin-notify Worker (separate from the Pages project).
+// Deploy from this directory: wrangler deploy
+// Then add a Pages service binding NOTIFY → nicene-forum-notify.
+{
+  "name": "nicene-forum-notify",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "send_email": [
+    { "name": "NOTIFY_EMAIL", "destination_address": "hello@lamill.io" }
+  ]
+}
