@@ -15,24 +15,25 @@
     "test:seo": "vitest run src/__tests__/seo.test.js"
   },
   "dependencies": {
-    "astro": "^5.0.0",
-    "@astrojs/sitemap": "^3.2.0",
     "@astrojs/react": "^4.2.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwindcss": "^4.3.5",
+    "@astrojs/sitemap": "^3.2.0",
+    "@radix-ui/react-slot": "^1.2.4",
     "@tailwindcss/vite": "^4.3.5",
-    "tw-animate-css": "^1.3.4",
+    "astro": "^5.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^3.5.0",
     "lucide-react": "^0.575.0",
-    "@radix-ui/react-slot": "^1.2.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.3.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "vitest": "^3.0.0",
     "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.0.0"
   }
 }
