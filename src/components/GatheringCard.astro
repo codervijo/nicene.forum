@@ -29,7 +29,10 @@ const Heading = headingLevel;
       </div>
       <div>
         <dt><CalendarDays size={16} strokeWidth={1.6} /> Date &amp; time</dt>
-        <dd>{g.when}</dd>
+        <dd>
+          <time datetime={g.startsAt}>{g.when}</time>
+          <small>{g.whenAlt}</small>
+        </dd>
       </div>
     </dl>
     <a href={g.cta.href} class={buttonVariants({ variant: "gold", size: "lg" })}>

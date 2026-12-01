@@ -1085,6 +1085,13 @@ input[type="checkbox"] {
   font-family: var(--font-serif);
   font-size: 22px;
 }
+.gathering-meta dd small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
 .gathering-meta a {
   align-self: start;
 }
