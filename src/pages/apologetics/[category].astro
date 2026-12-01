@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { category } = Astro.props;
 const content = await getContent();
 ---
-<BaseLayout title={category.title} description={category.description}>
+<BaseLayout title={category.title} description={category.metaDescription}>
   <PageIntro eyebrow="Apologetics resources" title={category.title}>
     <p>{category.description}</p>
   </PageIntro>
